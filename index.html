@@ -105,6 +105,39 @@
       color: #5D6E80;
       background: linear-gradient(140deg, rgba(214,228,248,.85) 0%, rgba(232,240,252,.55) 55%, rgba(250,252,255,.45) 100%);
     }
+    /* ---------- 等候名單 ---------- */
+    .waitlist {
+      margin-top: 28px; padding: 22px 18px 18px; border-radius: 24px; text-align: left;
+      background: linear-gradient(140deg, rgba(255,255,255,.72), rgba(255,255,255,.38));
+      border: 1.5px solid rgba(255,255,255,.85);
+      box-shadow: 0 10px 28px rgba(80,140,160,.12), inset 0 1.5px 0 rgba(255,255,255,.95);
+      -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+    }
+    .waitlist h2 { margin: 0 0 2px; font-size: 1.1rem; color: #444; }
+    .waitlist .desc { margin: 0 0 14px; font-size: .88rem; color: #777; }
+    .waitlist label { display: block; font-size: .8rem; color: #777; margin: 10px 0 4px; }
+    .waitlist input {
+      width: 100%; padding: 12px 14px; border-radius: 14px; font: inherit; font-size: 1rem; color: #444;
+      background: rgba(255,255,255,.75); border: 1px solid rgba(180,200,210,.55);
+      outline: none; -webkit-appearance: none; appearance: none;
+    }
+    .waitlist input:focus { border-color: #6CCB9F; box-shadow: 0 0 0 3px rgba(108,203,159,.2); }
+    .waitlist .submit { width: 100%; margin-top: 14px; }
+    .waitlist .consent { margin: 10px 0 0; font-size: .75rem; color: #8a8a8a; line-height: 1.5; }
+    .waitlist .done { text-align: center; padding: 8px 0 4px; }
+    .waitlist .done p { margin: 4px 0; }
+    .waitlist .err { color: #C0504D; font-size: .82rem; margin: 8px 0 0; min-height: 1em; }
+    .glass-btn {
+      padding: 15px 0; border-radius: 20px; font: inherit; font-weight: 700; font-size: 1rem;
+      letter-spacing: .04em; cursor: pointer; color: #2E8F6E;
+      border: 1.5px solid rgba(255,255,255,.85);
+      background: linear-gradient(140deg, rgba(186,238,210,.85) 0%, rgba(214,244,228,.55) 55%, rgba(236,250,242,.45) 100%);
+      box-shadow: 0 10px 24px rgba(80,140,160,.14), inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -8px 16px rgba(255,255,255,.35);
+      -webkit-tap-highlight-color: transparent; transition: transform .15s ease;
+    }
+    .glass-btn:active { transform: scale(.97); }
+    .glass-btn[disabled] { opacity: .6; }
+
     #toast {
       position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%);
       background: rgba(0,0,0,.75); color: #fff; padding: 8px 18px; border-radius: 999px;
@@ -129,6 +162,26 @@
     <h1>TestFlight 即將開放 🚀</h1>
     <p class="note">開放後，這個連結會直接帶你到 TestFlight。</p>
     <p class="small">加入前請先在 App Store 安裝「TestFlight」App</p>
+
+    <section class="waitlist" id="waitlist" hidden>
+      <form id="waitlistForm" novalidate>
+        <h2>加入等候名單 ✉️</h2>
+        <p class="desc">測試版一開放，我們會寄信通知你。</p>
+        <label for="wlEmail">Email（必填）</label>
+        <input id="wlEmail" name="email" type="email" inputmode="email" autocomplete="email"
+               placeholder="you@example.com" required>
+        <label for="wlName">怎麼稱呼你（選填）</label>
+        <input id="wlName" name="name" type="text" autocomplete="nickname" placeholder="暱稱">
+        <p class="err" id="wlErr"></p>
+        <button class="glass-btn submit" id="wlSubmit" type="submit">加入等候名單</button>
+        <p class="consent">你的 Email 只會用來通知 Meetable 測試版開放的消息。</p>
+      </form>
+      <div class="done" id="wlDone" hidden>
+        <p style="font-size:1.6rem">🎉</p>
+        <p><strong>已加入等候名單！</strong></p>
+        <p class="desc" style="margin:0">開放時會寄信到你的信箱。</p>
+      </div>
+    </section>
 
     <div class="actions">
       <button class="primary" id="shareBtn" type="button">分享給朋友</button>
@@ -159,6 +212,45 @@
       if (p && p.catch) p.catch(finish);
       // 保險：最多 7 秒一定進入主頁
       setTimeout(finish, 7000);
+    })();
+
+    // ---------- 等候名單（送到 Google 表單） ----------
+    // 設定好 Google 表單後填入下面三個值；FORM_ACTION 空白時，等候名單區塊不會顯示
+    const WAITLIST = {
+      FORM_ACTION: '',   // 例：https://docs.google.com/forms/d/e/XXXX/formResponse
+      ENTRY_EMAIL: '',   // 例：entry.123456789
+      ENTRY_NAME:  '',   // 例：entry.987654321
+    };
+    (function () {
+      if (!WAITLIST.FORM_ACTION || !WAITLIST.ENTRY_EMAIL) return;
+      const box = document.getElementById('waitlist');
+      const form = document.getElementById('waitlistForm');
+      const done = document.getElementById('wlDone');
+      const err = document.getElementById('wlErr');
+      const btn = document.getElementById('wlSubmit');
+      box.hidden = false;
+      function showDone() { form.hidden = true; done.hidden = false; }
+      try { if (localStorage.getItem('meetable-waitlist')) showDone(); } catch (e) {}
+
+      form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const email = document.getElementById('wlEmail').value.trim();
+        const name = document.getElementById('wlName').value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = '請輸入正確的 Email'; return; }
+        err.textContent = ''; btn.disabled = true; btn.textContent = '送出中…';
+        const data = new FormData();
+        data.append(WAITLIST.ENTRY_EMAIL, email);
+        if (WAITLIST.ENTRY_NAME && name) data.append(WAITLIST.ENTRY_NAME, name);
+        try {
+          // Google 表單不允許跨網域讀取回應，所以用 no-cors：送得出去就視為成功
+          await fetch(WAITLIST.FORM_ACTION, { method: 'POST', mode: 'no-cors', body: data });
+          try { localStorage.setItem('meetable-waitlist', '1'); } catch (e) {}
+          showDone();
+        } catch (e) {
+          err.textContent = '送出失敗，請檢查網路後再試一次';
+          btn.disabled = false; btn.textContent = '加入等候名單';
+        }
+      });
     })();
 
     // ---------- 分享 ----------
