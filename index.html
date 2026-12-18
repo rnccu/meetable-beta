@@ -132,6 +132,22 @@
     .waitlist input:focus { border-color: #6CCB9F; box-shadow: 0 0 0 3px rgba(108,203,159,.2); }
     .waitlist .submit { width: 100%; margin-top: 14px; }
     .waitlist .consent { margin: 10px 0 0; font-size: .75rem; color: #8a8a8a; line-height: 1.5; }
+    .agree { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; font-size: .85rem; color: #666; line-height: 1.5; }
+    .agree input { width: 18px; height: 18px; flex: 0 0 18px; margin: 2px 0 0; padding: 0; accent-color: #3FAE86;
+                   -webkit-appearance: auto; appearance: auto; border-radius: 4px; }
+    .agree a { color: #2E8F6E; }
+    .privacy {
+      margin-top: 10px; border-radius: 14px; background: rgba(255,255,255,.55);
+      border: 1px solid rgba(255,255,255,.8); font-size: .8rem; color: #666; line-height: 1.65;
+    }
+    .privacy summary { cursor: pointer; padding: 10px 12px; font-weight: 500; color: #5D6E80; list-style: none; }
+    .privacy summary::-webkit-details-marker { display: none; }
+    .privacy summary::after { content: "＋"; float: right; }
+    .privacy[open] summary::after { content: "－"; }
+    .privacy .body { padding: 0 12px 12px; }
+    .privacy dl { margin: 0; }
+    .privacy dt { font-weight: 700; color: #555; margin-top: 8px; }
+    .privacy dd { margin: 2px 0 0; }
     .waitlist .done { text-align: center; padding: 8px 0 4px; }
     .waitlist .done p { margin: 4px 0; }
     .waitlist .err { color: #C0504D; font-size: .82rem; margin: 8px 0 0; min-height: 1em; }
@@ -180,9 +196,34 @@
                placeholder="you@example.com" required>
         <label for="wlName">怎麼稱呼你（選填）</label>
         <input id="wlName" name="name" type="text" autocomplete="nickname" placeholder="暱稱">
+        <label class="agree" for="wlAgree">
+          <input id="wlAgree" type="checkbox" required>
+          <span>我已閱讀並同意下方<a href="#privacy" id="privacyLink">個人資料蒐集聲明</a></span>
+        </label>
+        <details class="privacy" id="privacy">
+          <summary>個人資料蒐集聲明</summary>
+          <div class="body">
+            <p style="margin:0">Open NCCU 團隊（以下稱「本團隊」）依《個人資料保護法》第 8 條，於蒐集你的個人資料前告知以下事項：</p>
+            <dl>
+              <dt>一、蒐集目的</dt>
+              <dd>僅用於 Meetable 公開測試（公測）之等候名單管理，以及寄送測試版開放通知與測試相關訊息，不作其他用途。</dd>
+              <dt>二、蒐集項目</dt>
+              <dd>Email（必填）、稱呼（選填）。</dd>
+              <dt>三、利用期間</dt>
+              <dd>自你送出起，至 Meetable 公測結束為止。公測結束後 30 日內，本團隊將刪除全部等候名單資料，不另行保存。</dd>
+              <dt>四、利用地區與對象</dt>
+              <dd>資料透過 Google 表單蒐集並儲存於 Google 提供之雲端服務，可能存放於臺灣境外之伺服器。資料僅由本團隊成員存取，不會出售、出租或提供給任何第三方，亦不會用於商業行銷。</dd>
+              <dt>五、利用方式</dt>
+              <dd>以 Email 寄送公測相關通知。每封信件皆可回覆要求停止寄送。</dd>
+              <dt>六、你的權利</dt>
+              <dd>你可隨時請求查詢、閱覽、補充、更正、停止寄送或刪除你的資料。請透過 Threads <strong>@open.nccu</strong> 私訊聯繫本團隊，我們將盡速處理。</dd>
+              <dt>七、不提供資料之影響</dt>
+              <dd>填寫與否完全自由。若不提供 Email，將無法收到公測開放通知，但不影響你瀏覽本頁或日後下載使用 Meetable。</dd>
+            </dl>
+          </div>
+        </details>
         <p class="err" id="wlErr"></p>
         <button class="glass-btn submit" id="wlSubmit" type="submit">加入等候名單</button>
-        <p class="consent">你的 Email 只會用來通知 Meetable 測試版開放的消息。</p>
       </form>
       <div class="done" id="wlDone" hidden>
         <p style="font-size:1.6rem">🎉</p>
@@ -241,6 +282,10 @@
       const err = document.getElementById('wlErr');
       const btn = document.getElementById('wlSubmit');
       box.hidden = false;
+      document.getElementById('privacyLink').addEventListener('click', (e) => {
+        e.preventDefault(); const d = document.getElementById('privacy');
+        d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
       function showDone() { form.hidden = true; done.hidden = false; }
       try { if (localStorage.getItem('meetable-waitlist')) showDone(); } catch (e) {}
 
@@ -249,6 +294,7 @@
         const email = document.getElementById('wlEmail').value.trim();
         const name = document.getElementById('wlName').value.trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = '請輸入正確的 Email'; return; }
+        if (!document.getElementById('wlAgree').checked) { err.textContent = '請先閱讀並勾選同意個人資料蒐集聲明'; return; }
         err.textContent = ''; btn.disabled = true; btn.textContent = '送出中…';
         const data = new FormData();
         data.append(WAITLIST.ENTRY_EMAIL, email);
