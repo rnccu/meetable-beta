@@ -21,9 +21,18 @@
   <style>
     * { box-sizing: border-box; }
     html, body { margin: 0; }
+    /* 底色：頁面滑到底、回彈或 Safari 工具列下方都不會露白 */
+    html { background: #E9E9FA; }
+    /* 漸層固定在整個畫面後方（iOS 不支援 background-attachment: fixed，改用 fixed 偽元素） */
+    body::before {
+      content: ""; position: fixed; z-index: -1;
+      top: -50vh; bottom: -50vh; left: 0; right: 0;
+      background: linear-gradient(165deg, #D2F0F4 25%, #F4F4F6 52%, #E9E9FA 75%);
+      pointer-events: none;
+    }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
-      background: linear-gradient(165deg, #D2F0F4 0%, #F4F4F6 55%, #E9E9FA 100%) fixed; color: #555; min-height: 100vh; line-height: 1.7;
+      background: transparent; color: #555; min-height: 100vh; min-height: 100dvh; line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
 
