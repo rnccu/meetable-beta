@@ -43,12 +43,17 @@
       display: flex; align-items: center; justify-content: center;
       transition: opacity .6s ease;
     }
-    #splash video { width: min(100vw, 500px); height: auto; display: block; }
+    /* 只顯示影片中間的動畫區域，裁掉影片內建的 iPhone 狀態列（用原檔，不重新壓縮） */
+    #splash .clip { width: min(100vw, 500px); aspect-ratio: 500 / 640; overflow: hidden; }
+    #splash video { width: 100%; height: auto; display: block; margin-top: -44%; }
     #splash.hide { opacity: 0; pointer-events: none; }
     #skip {
       position: absolute; right: 20px; bottom: calc(24px + env(safe-area-inset-bottom));
-      border: 0; background: rgba(0,0,0,.06); color: #777;
-      padding: 8px 16px; border-radius: 999px; font: inherit; font-size: .9rem;
+      color: #777; padding: 8px 18px; border-radius: 999px; font: inherit; font-size: .9rem;
+      background: linear-gradient(135deg, rgba(255,255,255,.7), rgba(255,255,255,.3));
+      border: 1px solid rgba(255,255,255,.8);
+      box-shadow: 0 4px 14px rgba(0,0,0,.06), inset 0 1px 0 rgba(255,255,255,.9);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     }
 
     /* ---------- 主頁面 ---------- */
@@ -63,21 +68,43 @@
     }
     .tag {
       display: inline-block; margin: 28px 0 6px;
-      padding: 4px 14px; border-radius: 999px;
-      background: #fff; color: #2EA58C; font-size: .85rem; font-weight: 600;
+      padding: 5px 16px; border-radius: 999px;
+      color: #2E9B78; font-size: .85rem; font-weight: 600;
+      background: linear-gradient(135deg, rgba(255,255,255,.75), rgba(255,255,255,.35));
+      border: 1px solid rgba(255,255,255,.85);
+      box-shadow: 0 4px 14px rgba(90,150,170,.12), inset 0 1px 0 rgba(255,255,255,.9);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     }
     h1 { margin: 4px 0 6px; font-size: 1.5rem; color: #444; }
     .note { margin: 0; font-size: .95rem; }
     .small { margin-top: 6px; font-size: .82rem; opacity: .75; }
 
     .actions { display: flex; gap: 12px; margin-top: 24px; }
+    /* 融色玻璃按鈕 */
     .actions button, .actions a {
-      flex: 1; padding: 14px 0; border-radius: 14px; border: 0;
-      font: inherit; font-weight: 600; font-size: 1rem;
+      flex: 1; padding: 15px 0; border-radius: 20px;
+      font: inherit; font-weight: 700; font-size: 1rem; letter-spacing: .04em;
       text-decoration: none; cursor: pointer;
+      border: 1.5px solid rgba(255,255,255,.85);
+      box-shadow:
+        0 10px 24px rgba(80,140,160,.14),
+        0 2px 6px rgba(80,140,160,.08),
+        inset 0 1.5px 0 rgba(255,255,255,.95),
+        inset 0 -8px 16px rgba(255,255,255,.35);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      backdrop-filter: blur(16px) saturate(140%);
+      transition: transform .15s ease, box-shadow .15s ease;
+      -webkit-tap-highlight-color: transparent;
     }
-    .primary { background: linear-gradient(90deg, #4CC38A, #1E8FA0); color: #fff; }
-    .secondary { background: #fff; color: #2E8F9C; }
+    .actions button:active, .actions a:active { transform: scale(.97); }
+    .primary {
+      color: #2E8F6E;
+      background: linear-gradient(140deg, rgba(186,238,210,.85) 0%, rgba(214,244,228,.55) 55%, rgba(236,250,242,.45) 100%);
+    }
+    .secondary {
+      color: #5D6E80;
+      background: linear-gradient(140deg, rgba(214,228,248,.85) 0%, rgba(232,240,252,.55) 55%, rgba(250,252,255,.45) 100%);
+    }
     #toast {
       position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%);
       background: rgba(0,0,0,.75); color: #fff; padding: 8px 18px; border-radius: 999px;
@@ -89,7 +116,7 @@
 <body>
   <!-- 開場動畫 -->
   <div id="splash" aria-hidden="true">
-    <video id="splashVideo" src="assets/splash.mp4" muted playsinline autoplay preload="auto"></video>
+    <div class="clip"><video id="splashVideo" src="assets/splash.mp4" muted playsinline autoplay preload="auto"></video></div>
     <button id="skip" type="button">略過</button>
   </div>
 
