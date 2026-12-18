@@ -18,6 +18,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://rnccu.github.io/meetable-beta/assets/og.jpg">
 
+  <script>
+    // 看過開場動畫的人，之後打開不再播放
+    try { if (localStorage.getItem('meetable-splash-seen')) document.documentElement.classList.add('splash-seen'); } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -50,6 +54,7 @@
     #splash .clip { width: min(100vw, 500px); aspect-ratio: 500 / 640; overflow: hidden; }
     #splash video { width: 100%; height: auto; display: block; margin-top: -44%; }
     #splash.hide { opacity: 0; pointer-events: none; }
+    html.splash-seen #splash { display: none; }
     #skip {
       position: absolute; right: 20px; bottom: calc(24px + env(safe-area-inset-bottom));
       color: #777; padding: 8px 18px; border-radius: 999px; font: inherit; font-size: .9rem;
@@ -152,7 +157,7 @@
 <body>
   <!-- 開場動畫 -->
   <div id="splash" aria-hidden="true">
-    <div class="clip"><video id="splashVideo" src="assets/splash.mp4" muted playsinline autoplay preload="auto"></video></div>
+    <div class="clip"><video id="splashVideo" data-src="assets/splash.mp4" muted playsinline preload="auto"></video></div>
     <button id="skip" type="button">略過</button>
   </div>
 
@@ -199,22 +204,26 @@
     (function () {
       const splash = document.getElementById('splash');
       const video = document.getElementById('splashVideo');
+      if (document.documentElement.classList.contains('splash-seen')) { splash.remove(); return; }
       let done = false;
-      function finish() {
+      // seen = true：真的看過（播完或按略過）才記住；播放失敗時下次還會再試
+      function finish(seen) {
         if (done) return; done = true;
+        if (seen === true) { try { localStorage.setItem('meetable-splash-seen', '1'); } catch (e) {} }
         splash.classList.add('hide');
         setTimeout(() => splash.remove(), 700);
       }
       // 偏好減少動態效果的使用者直接略過
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
-      video.addEventListener('ended', finish);
+      video.addEventListener('ended', () => finish(true));
       video.addEventListener('error', finish);
-      document.getElementById('skip').addEventListener('click', finish);
+      document.getElementById('skip').addEventListener('click', () => finish(true));
+      video.src = video.dataset.src;
       // 自動播放被擋（例如省電模式）時嘗試播放，失敗就略過
       const p = video.play();
-      if (p && p.catch) p.catch(finish);
+      if (p && p.catch) p.catch(() => finish(false));
       // 保險：最多 7 秒一定進入主頁
-      setTimeout(finish, 7000);
+      setTimeout(() => finish(!video.paused && video.currentTime > 0), 7000);
     })();
 
     // ---------- 等候名單（送到 Google 表單） ----------
