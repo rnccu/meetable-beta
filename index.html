@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#F0F0F0">
-  <title>Meetable｜iOS App 即將登場</title>
-  <meta name="description" content="約時間，不用再一個個問。Meetable iOS App 即將登場，TestFlight 測試版即將開放！">
+  <title>Meetable｜iOS 測試版開放中</title>
+  <meta name="description" content="約時間，不用再一個個問。Meetable iOS 測試版已開放，透過 TestFlight 搶先體驗！">
 
   <!-- 社群分享預覽 -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rnccu.github.io/meetable-beta/">
-  <meta property="og:title" content="Meetable iOS App 即將登場">
-  <meta property="og:description" content="約時間，不用再一個個問。TestFlight 測試版即將開放！">
+  <meta property="og:title" content="Meetable iOS 測試版開放中">
+  <meta property="og:description" content="約時間，不用再一個個問。透過 TestFlight 搶先加入測試！">
   <meta property="og:image" content="https://rnccu.github.io/meetable-beta/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -113,6 +113,46 @@
       color: #5D6E80;
       background: linear-gradient(140deg, rgba(214,228,248,.85) 0%, rgba(232,240,252,.55) 55%, rgba(250,252,255,.45) 100%);
     }
+    /* ---------- 加入測試 ---------- */
+    .steps { margin-top: 22px; display: grid; gap: 12px; text-align: left; }
+    .step {
+      display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 20px;
+      text-decoration: none; color: #555;
+      border: 1.5px solid rgba(255,255,255,.85);
+      box-shadow: 0 10px 24px rgba(80,140,160,.14), inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -8px 16px rgba(255,255,255,.35);
+      -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+      -webkit-tap-highlight-color: transparent; transition: transform .15s ease;
+    }
+    .step:active { transform: scale(.98); }
+    .step.blue  { background: linear-gradient(140deg, rgba(214,228,248,.85), rgba(232,240,252,.55) 55%, rgba(250,252,255,.45)); }
+    .step.green { background: linear-gradient(140deg, rgba(186,238,210,.85), rgba(214,244,228,.55) 55%, rgba(236,250,242,.45)); }
+    .step .num {
+      flex: 0 0 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+      font-weight: 700; background: rgba(255,255,255,.8); color: #5D6E80;
+    }
+    .step.green .num { color: #2E8F6E; }
+    .step .t { font-weight: 700; font-size: 1rem; color: #4a4a4a; }
+    .step.green .t { color: #2E8F6E; }
+    .step .d { font-size: .8rem; color: #888; line-height: 1.4; }
+    .step .go { margin-left: auto; color: #9aa; font-size: 1.2rem; }
+    .tip { margin: 12px 0 0; font-size: .8rem; color: #888; }
+    .platform-note {
+      margin-top: 16px; padding: 12px 14px; border-radius: 16px; font-size: .85rem; color: #8a6a2a;
+      background: rgba(255,240,205,.6); border: 1px solid rgba(255,255,255,.8);
+    }
+    .beta-notice {
+      margin-top: 22px; padding: 18px 18px 14px; border-radius: 24px; text-align: left;
+      background: linear-gradient(140deg, rgba(255,255,255,.72), rgba(255,255,255,.38));
+      border: 1.5px solid rgba(255,255,255,.85);
+      box-shadow: 0 10px 28px rgba(80,140,160,.12), inset 0 1.5px 0 rgba(255,255,255,.95);
+      -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+    }
+    .beta-notice h2 { margin: 0 0 4px; font-size: 1.05rem; color: #444; }
+    .beta-notice .lead { margin: 0 0 8px; font-size: .88rem; color: #666; }
+    .beta-notice ul { margin: 0; padding-left: 1.2em; font-size: .84rem; color: #666; line-height: 1.7; }
+    .beta-notice li { margin: 4px 0; }
+    .beta-notice strong { color: #555; }
+
     /* ---------- 等候名單 ---------- */
     .waitlist {
       margin-top: 28px; padding: 22px 18px 18px; border-radius: 24px; text-align: left;
@@ -182,15 +222,45 @@
     <img class="poster" src="assets/poster.jpg" width="1080" height="1350"
          alt="全新推出 Meetable iOS APP 即將登場：約時間，不用再一個個問">
 
-    <span class="tag">iOS 測試版</span>
-    <h1>TestFlight 即將開放 🚀</h1>
-    <p class="note">開放後，這個連結會直接帶你到 TestFlight。</p>
-    <p class="small">加入前請先在 App Store 安裝「TestFlight」App</p>
+    <span class="tag">iOS 測試版開放中</span>
+    <h1>一起來測試 Meetable 🚀</h1>
+    <p class="note">透過 Apple 官方的 TestFlight 搶先安裝測試版。</p>
+
+    <div class="steps">
+      <a class="step blue" href="https://apps.apple.com/app/testflight/id899247664" target="_blank" rel="noopener">
+        <span class="num">1</span>
+        <span><span class="t">下載 TestFlight</span><br>
+          <span class="d">Apple 官方測試 App，已經安裝可以跳過</span></span>
+        <span class="go">›</span>
+      </a>
+      <a class="step green" href="https://testflight.apple.com/join/yS6YsXxW" id="joinBeta">
+        <span class="num">2</span>
+        <span><span class="t">加入 Meetable 測試</span><br>
+          <span class="d">開啟後點「接受」→「安裝」</span></span>
+        <span class="go">›</span>
+      </a>
+    </div>
+    <p class="tip">💡 從 IG、LINE、Threads 打開的話，建議點右上角選單改用 Safari 開啟，比較不會卡住。</p>
+    <p class="platform-note" id="platformNote" hidden>目前測試版僅支援 iPhone／iPad。用 Android 或電腦的朋友，可以先加入下方的等候名單，正式上架時通知你！</p>
+
+    <section class="beta-notice">
+      <h2>參與測試前請先了解 🧪</h2>
+      <p class="lead">Meetable 目前還在非常早期的階段，感謝你願意陪我們一起把它變得更好！</p>
+      <ul>
+        <li><strong>功能尚不完整</strong>：部分功能可能還沒做好，介面和操作流程也會隨版本頻繁調整。</li>
+        <li><strong>可能出現錯誤或閃退</strong>：遇到問題時，建議不要把 Meetable 當成重要行程的唯一紀錄。</li>
+        <li><strong>資料可能被重置</strong>：測試期間建立的活動與時段資料，可能因改版而清除，且不保證能轉移到正式版。</li>
+        <li><strong>錯誤紀錄與回饋</strong>：如果你同意分享，TestFlight 會把當機紀錄，以及你主動送出的截圖與意見提供給我們，只用來改善 Meetable。</li>
+        <li><strong>版本有效期限</strong>：依 Apple 規定，每個測試版本最多可使用 90 天，到期前請在 TestFlight 更新到新版。</li>
+        <li><strong>隨時可以退出</strong>：測試完全免費，不想參加時直接刪除 App，或在 TestFlight 中停止測試即可。</li>
+      </ul>
+      <p class="lead" style="margin:10px 0 0">遇到問題或有任何想法？在 TestFlight 截圖回報，或私訊 Threads <strong>@open.nccu</strong> 告訴我們！</p>
+    </section>
 
     <section class="waitlist" id="waitlist" hidden>
       <form id="waitlistForm" novalidate>
-        <h2>加入等候名單 ✉️</h2>
-        <p class="desc">測試版一開放，我們會寄信通知你。</p>
+        <h2>還沒有 iPhone？加入等候名單 ✉️</h2>
+        <p class="desc">用 Android 或想收到後續消息？留下 Email，有新進度時我們會寄信通知你。</p>
         <label for="wlEmail">Email（必填）</label>
         <input id="wlEmail" name="email" type="email" inputmode="email" autocomplete="email"
                placeholder="you@example.com" required>
@@ -206,7 +276,7 @@
             <p style="margin:0">Open NCCU 團隊（以下稱「本團隊」）依《個人資料保護法》第 8 條，於蒐集你的個人資料前告知以下事項：</p>
             <dl>
               <dt>一、蒐集目的</dt>
-              <dd>僅用於 Meetable 公開測試（公測）之等候名單管理，以及寄送測試版開放通知與測試相關訊息，不作其他用途。</dd>
+              <dd>僅用於 Meetable 公開測試（公測）之等候名單管理，以及寄送測試版開放、改版及正式上架等相關通知，不作其他用途。</dd>
               <dt>二、蒐集項目</dt>
               <dd>Email（必填）、稱呼（選填）。</dd>
               <dt>三、利用期間</dt>
@@ -218,7 +288,7 @@
               <dt>六、你的權利</dt>
               <dd>你可隨時請求查詢、閱覽、補充、更正、停止寄送或刪除你的資料。請透過 Threads <strong>@open.nccu</strong> 私訊聯繫本團隊，我們將盡速處理。</dd>
               <dt>七、不提供資料之影響</dt>
-              <dd>填寫與否完全自由。若不提供 Email，將無法收到公測開放通知，但不影響你瀏覽本頁或日後下載使用 Meetable。</dd>
+              <dd>填寫與否完全自由。若不提供 Email，將無法收到後續通知，但不影響你瀏覽本頁或日後下載使用 Meetable。</dd>
             </dl>
           </div>
         </details>
@@ -228,7 +298,7 @@
       <div class="done" id="wlDone" hidden>
         <p style="font-size:1.6rem">🎉</p>
         <p><strong>已加入等候名單！</strong></p>
-        <p class="desc" style="margin:0">開放時會寄信到你的信箱。</p>
+        <p class="desc" style="margin:0">有新進度時會寄信到你的信箱。</p>
       </div>
     </section>
 
@@ -265,6 +335,13 @@
       if (p && p.catch) p.catch(() => finish(false));
       // 保險：最多 7 秒一定進入主頁
       setTimeout(() => finish(!video.paused && video.currentTime > 0), 7000);
+    })();
+
+    // ---------- 非 iOS 裝置提示 ----------
+    (function () {
+      const ua = navigator.userAgent;
+      const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (!isIOS) document.getElementById('platformNote').hidden = false;
     })();
 
     // ---------- 等候名單（送到 Google 表單） ----------
@@ -314,7 +391,7 @@
     // ---------- 分享 ----------
     (function () {
       const url = 'https://rnccu.github.io/meetable-beta/';
-      const text = 'Meetable iOS App 即將登場！約時間，不用再一個個問';
+      const text = 'Meetable iOS 測試版開放中！約時間，不用再一個個問，一起來測試吧';
       const toast = document.getElementById('toast');
       function showToast(msg) {
         toast.textContent = msg; toast.classList.add('show');
